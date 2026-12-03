@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit QR</h2>
+
+<hr>
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label>QR Text</label>
+
+        <input
+            type="text"
+            name="qr_text"
+            class="form-control"
+            value="{{ qr.qr_text }}"
+            required
+        >
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Category</label>
+
+        <select
+            name="category"
+            class="form-control"
+        >
+
+            <option {% if qr.category=="General" %}selected{% endif %}>General</option>
+            <option {% if qr.category=="Work" %}selected{% endif %}>Work</option>
+            <option {% if qr.category=="Personal" %}selected{% endif %}>Personal</option>
+            <option {% if qr.category=="Social" %}selected{% endif %}>Social</option>
+            <option {% if qr.category=="Business" %}selected{% endif %}>Business</option>
+
+        </select>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-success"
+    >
+        Save Changes
+    </button>
+
+    <a
+        href="/history"
+        class="btn btn-secondary"
+    >
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

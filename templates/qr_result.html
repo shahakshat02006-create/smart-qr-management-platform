@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h2>
+        QR Code Generated Successfully
+    </h2>
+
+    <hr>
+
+    <img
+        src="{{ url_for('static', filename='qr_codes/' + filename) }}"
+        class="img-fluid"
+        width="300"
+    >
+
+    <br><br>
+
+    <a
+        href="{{ url_for('static', filename='qr_codes/' + filename) }}"
+        target="_blank"
+        class="btn btn-primary"
+    >
+        View QR
+    </a>
+
+    <a
+        href="{{ url_for('static', filename='qr_codes/' + filename) }}"
+        download
+        class="btn btn-success"
+    >
+        Download QR
+    </a>
+
+    <button
+        class="btn btn-warning"
+        onclick="copyQRLink()"
+    >
+        Copy QR Link
+    </button>
+
+    <a
+        href="https://wa.me/?text={{ url_for('static', filename='qr_codes/' + filename, _external=True) }}"
+        target="_blank"
+        class="btn btn-success"
+    >
+        WhatsApp
+    </a>
+
+    <button
+        class="btn btn-info"
+        onclick="shareQR()"
+    >
+        Share QR
+    </button>
+
+    <a
+        href="/dashboard"
+        class="btn btn-secondary"
+    >
+        Back Dashboard
+    </a>
+
+</div>
+
+<script>
+
+function copyQRLink() {
+
+    const qrLink =
+        "{{ url_for('static', filename='qr_codes/' + filename, _external=True) }}";
+
+    navigator.clipboard.writeText(qrLink);
+
+    alert("QR Link Copied!");
+}
+
+async function shareQR() {
+
+    const qrLink =
+        "{{ url_for('static', filename='qr_codes/' + filename, _external=True) }}";
+
+    if (navigator.share) {
+
+        await navigator.share({
+            title: "My QR Code",
+            text: "Check out my QR Code",
+            url: qrLink
+        });
+
+    } else {
+
+        alert("Sharing not supported on this browser");
+    }
+}
+
+</script>
+
+{% endblock %}

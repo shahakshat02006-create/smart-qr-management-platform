@@ -1,0 +1,24 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Flask database and instance
+instance/
+*.db
+
+# Generated reports
+qr_report.pdf
+
+# Generated QR codes and uploaded files
+static/qr_codes/*
+static/uploads/*
+
+# Keep required folders
+!static/qr_codes/.gitkeep
+!static/uploads/.gitkeep
+
+# Editor files
+.vscode/

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center p-5 rounded hero-section">
+
+    <h1 class="display-4 fw-bold">
+        Smart QR Management Platform
+    </h1>
+
+    <p class="lead">
+        Create, Scan, Manage and Track QR Codes Easily
+    </p>
+
+    <div class="mt-4">
+
+        <a
+            href="/register"
+            class="btn btn-light btn-lg me-2"
+        >
+            Get Started
+        </a>
+
+        <a
+            href="/login"
+            class="btn btn-outline-light btn-lg"
+        >
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row mt-5">
+
+    <!-- Generate QR -->
+
+    <div class="col-md-4 mb-3">
+
+        <a
+            href="/dashboard"
+            class="text-decoration-none text-dark"
+        >
+
+            <div class="card text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="bi bi-qr-code display-4"></i>
+
+                    <h4 class="mt-3">
+                        Generate QR
+                    </h4>
+
+                    <p>
+                        Create QR codes instantly for URLs and text.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Scan QR -->
+
+    <div class="col-md-4 mb-3">
+
+        <a
+            href="/scan-camera"
+            class="text-decoration-none text-dark"
+        >
+
+            <div class="card text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="bi bi-camera display-4"></i>
+
+                    <h4 class="mt-3">
+                        Scan QR
+                    </h4>
+
+                    <p>
+                        Scan QR codes using image upload or camera.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Analytics -->
+
+    <div class="col-md-4 mb-3">
+
+        <a
+            href="/dashboard"
+            class="text-decoration-none text-dark"
+        >
+
+            <div class="card text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="bi bi-bar-chart display-4"></i>
+
+                    <h4 class="mt-3">
+                        Analytics
+                    </h4>
+
+                    <p>
+                        Track QR generation and scan history.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

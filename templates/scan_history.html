@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Scan History</h2>
+
+<hr>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Scanned Data</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for scan in scans %}
+
+        <tr>
+
+            <td>{{ scan.id }}</td>
+
+            <td>{{ scan.scanned_text }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

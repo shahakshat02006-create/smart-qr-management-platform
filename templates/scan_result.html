@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>QR Scan Result</h2>
+
+<hr>
+
+{% if result %}
+
+<div class="alert alert-success">
+
+    <strong>Decoded Data:</strong>
+
+    <br><br>
+
+    {{ result }}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger">
+
+    No QR code detected.
+
+</div>
+
+{% endif %}
+
+<a
+    href="/scan-image"
+    class="btn btn-primary"
+>
+    Scan Another Image
+</a>
+
+{% endblock %}

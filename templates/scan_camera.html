@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Scan QR Using Camera</h2>
+
+<hr>
+
+<div
+    id="reader"
+    style="width:600px;"
+></div>
+
+<div
+    id="result"
+    class="alert alert-success mt-3"
+    style="display:none;"
+></div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<script>
+
+function onScanSuccess(decodedText, decodedResult) {
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").innerHTML =
+        "<strong>QR Result:</strong><br>" + decodedText;
+
+    html5QrcodeScanner.clear();
+
+    if (
+        decodedText.startsWith("http://") ||
+        decodedText.startsWith("https://")
+    ) {
+
+        window.open(
+            decodedText,
+            "_blank"
+        );
+
+    }
+
+}
+
+function onScanFailure(error) {
+
+}
+
+let html5QrcodeScanner =
+    new Html5QrcodeScanner(
+        "reader",
+        {
+            fps: 10,
+            qrbox: 250,
+            rememberLastUsedCamera: true
+        }
+    );
+
+html5QrcodeScanner.render(
+    onScanSuccess,
+    onScanFailure
+);
+
+</script>
+
+{% endblock %}

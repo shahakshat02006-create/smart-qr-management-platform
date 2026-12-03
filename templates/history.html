@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>QR History</h2>
+
+<hr>
+
+<div class="mb-3">
+
+
+<a
+    href="/export-history"
+    class="btn btn-success"
+>
+    Export CSV
+</a>
+
+<a
+    href="/export-pdf"
+    class="btn btn-danger"
+>
+    Export PDF
+</a>
+<a
+    href="/download-all-qrs"
+    class="btn btn-dark mb-3"
+>
+    Download ZIP
+</a>
+
+
+</div>
+
+<form method="GET" action="/history">
+
+
+<div class="row mb-3">
+
+    <div class="col-md-6">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search QR text..."
+            value="{{ search_query }}"
+        >
+
+    </div>
+
+    <div class="col-md-2">
+
+        <select
+            name="category"
+            class="form-control"
+        >
+
+            <option value="">
+                All Categories
+            </option>
+
+            <option
+                value="General"
+                {% if category == "General" %}selected{% endif %}
+            >
+                General
+            </option>
+
+            <option
+                value="Work"
+                {% if category == "Work" %}selected{% endif %}
+            >
+                Work
+            </option>
+
+            <option
+                value="Personal"
+                {% if category == "Personal" %}selected{% endif %}
+            >
+                Personal
+            </option>
+
+            <option
+                value="Social"
+                {% if category == "Social" %}selected{% endif %}
+            >
+                Social
+            </option>
+
+            <option
+                value="Business"
+                {% if category == "Business" %}selected{% endif %}
+            >
+                Business
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Search
+        </button>
+
+        <a
+            href="/history"
+            class="btn btn-secondary"
+        >
+            Reset
+        </a>
+
+    </div>
+
+</div>
+
+
+</form>
+
+<table class="table table-bordered table-hover align-middle">
+
+
+<thead class="table-dark">
+
+    <tr>
+
+        <th>ID</th>
+        <th>Category</th>
+        <th>QR Text</th>
+        <th>Scans</th>
+        <th>QR Image</th>
+        <th>Favorite</th>
+        <th>Edit</th>
+        <th>Delete</th>
+
+    </tr>
+
+</thead>
+
+<tbody>
+
+    {% for qr in qr_codes %}
+
+    <tr>
+
+        <td>
+            {{ qr.id }}
+        </td>
+
+        <td>
+
+            <span class="badge bg-primary">
+                {{ qr.category }}
+            </span>
+
+        </td>
+
+        <td>
+
+            {{ qr.qr_text }}
+
+        </td>
+
+        <td>
+
+            <span class="badge bg-success">
+
+                {% if qr.scan_count %}
+                    {{ qr.scan_count }}
+                {% else %}
+                    0
+                {% endif %}
+
+            </span>
+
+        </td>
+
+        <td>
+
+            <a
+                href="{{ url_for('static', filename='qr_codes/' + qr.image_name) }}"
+                target="_blank"
+                class="btn btn-info btn-sm"
+            >
+                View QR
+            </a>
+
+        </td>
+        <td>
+
+            <a
+                href="/favorite/{{ qr.id }}"
+                class="btn btn-warning btn-sm"
+            >
+
+                {% if qr.favorite %}
+                    ⭐ Starred
+                {% else %}
+                    ☆ Star
+                {% endif %}
+
+            </a>
+
+        </td>
+
+        <td>
+
+            <a
+                href="/edit/{{ qr.id }}"
+                class="btn btn-warning btn-sm"
+            >
+                Edit
+            </a>
+
+        </td>
+
+        <td>
+
+            <a
+                href="/delete/{{ qr.id }}"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Delete this QR Code?')"
+            >
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</tbody>
+
+
+</table>
+
+{% endblock %}

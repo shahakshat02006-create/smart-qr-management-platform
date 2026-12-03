@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<p class="text-muted">
+    Welcome, {{ username }}
+</p>
+
+<hr>
+
+<div class="row">
+
+
+<div class="col-md-3 mb-4">
+
+    <a href="/history" class="text-decoration-none">
+
+        <div class="card stat-card bg-primary text-white shadow h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-qr-code display-4"></i>
+
+                <h5 class="mt-2">
+                    Total QR Codes
+                </h5>
+
+                <h2>{{ total_qrs }}</h2>
+
+            </div>
+
+        </div>
+
+    </a>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+    <a href="/scan-history" class="text-decoration-none">
+
+        <div class="card stat-card bg-success text-white shadow h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-camera display-4"></i>
+
+                <h5 class="mt-2">
+                    Total Scans
+                </h5>
+
+                <h2>{{ total_scans }}</h2>
+
+            </div>
+
+        </div>
+
+    </a>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+    <a href="/history" class="text-decoration-none">
+
+        <div class="card stat-card bg-warning text-dark shadow h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-clock-history display-4"></i>
+
+                <h5 class="mt-2">
+                    Latest QR
+                </h5>
+
+                <small>
+
+                    {% if latest_qr %}
+                        {{ latest_qr.qr_text[:25] }}
+                    {% else %}
+                        No Data
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </a>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+    <a href="/scan-history" class="text-decoration-none">
+
+        <div class="card stat-card bg-info text-dark shadow h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-search display-4"></i>
+
+                <h5 class="mt-2">
+                    Latest Scan
+                </h5>
+
+                <small>
+
+                    {% if latest_scan %}
+                        {{ latest_scan.scanned_text[:25] }}
+                    {% else %}
+                        No Data
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </a>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+
+        <div class="card border-success">
+
+            <div class="card-body">
+
+                <h5>🏆 Most Used Category</h5>
+
+                <h3>{{ most_used_category }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card border-primary">
+
+            <div class="card-body">
+
+                <h5>📊 Categories Used</h5>
+                
+                <h2>
+                    {{ categories_used }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<hr>
+
+<h4>Quick Actions</h4>
+
+<div class="d-flex flex-row flex-wrap gap-2 mb-4">
+
+
+<a href="/history" class="btn btn-primary">
+    <i class="bi bi-clock-history"></i>
+    QR History
+</a>
+
+<a href="/scan-image" class="btn btn-success">
+    <i class="bi bi-image"></i>
+    Scan Image
+</a>
+
+<a href="/scan-camera" class="btn btn-warning">
+    <i class="bi bi-camera"></i>
+    Camera Scanner
+</a>
+
+<a href="/bulk-qr" class="btn btn-dark">
+    <i class="bi bi-files"></i>
+    Bulk QR
+</a>
+
+<a href="/scan-history" class="btn btn-info">
+    <i class="bi bi-list-check"></i>
+    Scan History
+</a>
+
+<a href="/profile" class="btn btn-secondary">
+    <i class="bi bi-person"></i>
+    Profile
+</a>
+
+
+</div>
+
+<hr>
+
+<h4>Generate New QR</h4>
+
+<form
+    method="POST"
+    action="/generate"
+    enctype="multipart/form-data"
+>
+
+
+<div class="mb-3">
+
+    <label class="form-label">
+        QR Template
+    </label>
+
+    <select
+        id="template"
+        class="form-control"
+        onchange="setTemplate()"
+    >
+
+        <option value="">
+            Select Template
+        </option>
+
+        <option value="website">
+            Website URL
+        </option>
+
+        <option value="whatsapp">
+            WhatsApp
+        </option>
+
+        <option value="phone">
+            Phone Number
+        </option>
+
+        <option value="email">
+            Email
+        </option>
+
+        <option value="sms">
+            SMS
+        </option>
+
+    </select>
+
+</div>
+
+<div class="mb-3">
+
+    <input
+        type="text"
+        name="qr_text"
+        class="form-control"
+        placeholder="Enter URL or Text"
+        required
+    >
+
+</div>
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Category
+    </label>
+
+    <select
+        name="category"
+        class="form-control"
+    >
+
+        <option>General</option>
+        <option>Work</option>
+        <option>Personal</option>
+        <option>Social</option>
+        <option>Business</option>
+
+    </select>
+
+</div>
+
+<div class="mb-3">
+
+    <label class="form-label">
+        QR Color
+    </label>
+
+    <select
+        name="qr_color"
+        class="form-control"
+    >
+
+        <option value="black">Black</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="red">Red</option>
+        <option value="purple">Purple</option>
+
+    </select>
+
+</div>
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Upload Logo (Optional)
+    </label>
+
+    <input
+        type="file"
+        name="logo"
+        class="form-control"
+        accept="image/*"
+    >
+
+</div>
+
+<button
+    type="submit"
+    class="btn btn-primary"
+>
+    Generate QR
+</button>
+
+
+</form>
+
+<hr>
+
+<h4>
+    QR Category Analytics
+</h4>
+
+<canvas id="qrChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('qrChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Work',
+            'Personal',
+            'Business',
+            'Social',
+            'General'
+        ],
+
+        datasets: [{
+
+            label: 'QR Codes',
+
+            data: [
+                {{ work_count }},
+                {{ personal_count }},
+                {{ business_count }},
+                {{ social_count }},
+                {{ general_count }}
+            ]
+
+        }]
+
+    }
+
+});
+
+function setTemplate() {
+
+    const template =
+        document.getElementById("template").value;
+
+    const qrText =
+        document.querySelector(
+            'input[name="qr_text"]'
+        );
+
+    if(template === "website") {
+
+        qrText.placeholder =
+            "https://example.com";
+
+    }
+
+    else if(template === "whatsapp") {
+
+        qrText.placeholder =
+            "https://wa.me/919999999999";
+
+    }
+
+    else if(template === "phone") {
+
+        qrText.placeholder =
+            "tel:+919999999999";
+
+    }
+
+    else if(template === "email") {
+
+        qrText.placeholder =
+            "mailto:test@gmail.com";
+
+    }
+
+    else if(template === "sms") {
+
+        qrText.placeholder =
+            "sms:+919999999999";
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

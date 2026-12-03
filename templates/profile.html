@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>User Profile</h2>
+
+<hr>
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Username
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            class="form-control"
+            value="{{ current_user.username }}"
+            required
+        >
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Email
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            class="form-control"
+            value="{{ current_user.email }}"
+            required
+        >
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary"
+    >
+        Update Profile
+    </button>
+
+</form>
+
+<hr>
+
+<div class="card mt-4">
+
+    <div class="card-body">
+
+        <h5>Account Statistics</h5>
+
+        <p>
+            Total QR Codes:
+            <strong>{{ total_qrs }}</strong>
+        </p>
+
+        <p>
+            Total Scans:
+            <strong>{{ total_scans }}</strong>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

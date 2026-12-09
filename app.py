@@ -44,6 +44,8 @@ import cv2
 
 
 app = Flask(__name__)
+os.makedirs("static/qr_codes", exist_ok=True)
+os.makedirs("static/uploads", exist_ok=True)
 
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY", "mysecretkey"

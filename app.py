@@ -67,7 +67,10 @@ if os.environ.get("TIDB_HOST"):
         "connect_args": {
             "ssl_verify_cert": True,
             "ssl_verify_identity": True,
-            "ssl_ca": os.environ["CA_PATH"],
+            "ssl_ca": os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "isrgrootx1.pem"
+            ),
         },
     }
 

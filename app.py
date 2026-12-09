@@ -9,6 +9,9 @@ from reportlab.platypus import (
     Image as RLImage
 )
 
+from dotenv import load_dotenv
+load_dotenv()
+
 from reportlab.lib.styles import getSampleStyleSheet
 import csv
 from PIL import Image
@@ -34,15 +37,45 @@ from models.models import db, User, QRCode, ScanHistory
 import qrcode
 import uuid
 import os
+from sqlalchemy.engine import URL
 import cv2
+
 
 
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "mysecretkey"
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///app.db"
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY", "mysecretkey"
+)
+
+if os.environ.get("TIDB_HOST"):
+    database_url = URL.create(
+        drivername="mysql+pymysql",
+        username=os.environ["TIDB_USER"],
+        password=os.environ["TIDB_PASSWORD"],
+        host=os.environ["TIDB_HOST"],
+        port=int(os.environ.get("TIDB_PORT", "4000")),
+        database=os.environ["TIDB_DB_NAME"],
+    )
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "pool_recycle": 300,
+        "pool_pre_ping": True,
+        "connect_args": {
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True,
+            "ssl_ca": os.environ["CA_PATH"],
+        },
+    }
+
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///app.db"
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
 
 db.init_app(app)
 
